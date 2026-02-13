@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #aviso-provincia {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Datos de Envio</h1>
+    <form action="procesa.php" onsubmit="return validaFormulario()" method="post">
+        <label for="">Provincia</label>
+        <select name="provincia" id="provincia">
+            <option value="elija">Elija una...</option>
+            <option value="cr">Ciudad real</option>
+            <option value="ab">Albacete</option>
+            <option value="cu">Cuenca</option>
+            <option value="gu">Guadalajara</option>
+            <option value="to">Toledo</option>
+
+        </select>
+        <p id="aviso-provincia"></p>
+        <p>
+            He leido y acepto las condiciones <input type="checkbox" name="leido" id="leido">
+        </p>
+        <input type="submit" value="Enviar">
+    </form>
+
+    <script>
+        function validaFormulario(){
+            let provincia = document.getElementById("provincia").value;
+            if (provincia=="elija"){
+                alert ("Debe elegir una provincia");
+                document.getElementById("aviso-provincia").innerHTML = "Debe elegir una provincia";
+                document.getElementById("provincia").focus();
+                return false 
+            }
+
+            let leido = document.getElementById("leido").checked;
+            if (leido==false){
+                alert("Debe aceptar condiciones");
+                document.getElementById("leido").focus();
+                return false
+
+            }
+
+            alert("Datos correctos");
+            return true;
+        }
+    </script>
+</body>
+</html>
